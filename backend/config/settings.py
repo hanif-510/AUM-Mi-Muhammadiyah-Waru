@@ -10,6 +10,9 @@ def env_list(name):
 
 DEBUG = os.getenv("DEBUG", "False") == "True"
 SECRET_KEY = os.getenv("SECRET_KEY") or ("dev-only-key-" * 5 if DEBUG else None)
+if not SECRET_KEY and os.getenv("LOCAL_DOCKER"):
+    from django.core.management.utils import get_random_secret_key
+    SECRET_KEY = get_random_secret_key()
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
