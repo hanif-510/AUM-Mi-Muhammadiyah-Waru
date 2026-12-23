@@ -47,3 +47,21 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_RATES": {"pesan": "5/hour"},
 }
+
+# Gambar unggahan disimpan di Supabase Storage jika S3_BUCKET diisi
+if os.getenv("S3_BUCKET"):
+    _host = os.getenv("S3_ENDPOINT_URL", "").split("//")[-1].split("/")[0].replace(".storage.supabase.", ".supabase.")
+    STORAGES = {
+        "default": {"BACKEND": "storages.backends.s3.S3Storage", "OPTIONS": {
+            "bucket_name": os.getenv("S3_BUCKET"),
+            "endpoint_url": os.getenv("S3_ENDPOINT_URL"),
+            "region_name": os.getenv("S3_REGION"),
+            "access_key": os.getenv("S3_ACCESS_KEY"),
+            "secret_key": os.getenv("S3_SECRET_KEY"),
+            "addressing_style": "path",
+            "querystring_auth": False,
+            "file_overwrite": False,
+            "custom_domain": f"{_host}/storage/v1/object/public/{os.getenv('S3_BUCKET')}",
+        }},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
