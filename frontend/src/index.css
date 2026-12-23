@@ -34,4 +34,4 @@ button:disabled { opacity:.6; }
 td { padding:8px 12px; border-bottom:1px solid var(--garis); }
 
 footer { background:var(--tua); color:#e4f0e8; padding:24px max(20px, calc(50% - 520px)); font-size:.9rem; }
-footer a { color:var(--kuning); }
+footer a { color:var(--kuning); }header img { background:#fff; border-radius:50%; padding:2px; vertical-align:middle; }
