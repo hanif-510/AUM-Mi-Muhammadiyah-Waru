@@ -4,7 +4,7 @@ import { api, useApi } from './api'
 
 function useJudul(judul, deskripsi = judul) {
   useEffect(() => {
-    document.title = `${judul} | MI Muhammadiyah Waru`
+    document.title = `${judul} | SMP Muhammadiyah 2 Masaran`
     let m = document.querySelector('meta[name=description]')
     if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.append(m) }
     m.content = deskripsi

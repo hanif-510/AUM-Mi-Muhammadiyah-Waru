@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import *
 
-admin.site.site_header = admin.site.site_title = "Admin Website MI Muhammadiyah Waru"
+admin.site.site_header = admin.site.site_title = "Admin Website SMP Muhammadiyah 2 Masaran"
 
 @admin.register(Profil)
 class ProfilAdmin(admin.ModelAdmin):

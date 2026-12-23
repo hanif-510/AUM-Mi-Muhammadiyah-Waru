@@ -1,6 +1,6 @@
-# Website MI Muhammadiyah Waru
+# Website SMP Muhammadiyah 2 Masaran
 
-Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336). Bukan website resmi MI Muhammadiyah Waru.
+Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336). Bukan website resmi SMP Muhammadiyah 2 Masaran.
 
 ## Anggota
 | Nama | NIM | Kontribusi |
